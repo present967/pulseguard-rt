@@ -17,7 +17,7 @@ Toolchain: QNX SDP 8.0, `qcc -Vgcc_ntox86_64`.
 
 ```sh
 source ~/qnx800/qnxsdp-env.sh
-qcc -Vgcc_ntox86_64 -O2 -Wall -o pulseguard src/main.c
+qcc -Vgcc_ntox86_64 -O2 -Wall -o pulseguard main.c
 
 # build a QEMU image and boot it
 mkdir -p ~/qnxvm && cd ~/qnxvm
@@ -30,7 +30,7 @@ ssh root@<qnx-ip> /tmp/pulseguard
 ## Host smoke test (Linux, no QNX needed)
 
 ```sh
-gcc -O2 -Wall -o pulseguard src/main.c -lpthread -lm && ./pulseguard
+gcc -O2 -Wall -o pulseguard main.c -lpthread -lm && ./pulseguard
 ```
 
 ## How it uses QNX
